@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Good Luck Heart Yvon 🤍</title>
+<style>
+  body {
+    background: linear-gradient(135deg, #f7e6ff, #f0e0ff);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    overflow: hidden;
+    font-family: "Poppins", sans-serif;
+  }
+
+  .envelope {
+    position: relative;
+    width: 240px;
+    height: 160px;
+    background: #c09be0;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: transform 0.5s ease;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    perspective: 1000px;
+  }
+
+  .envelope:hover {
+    transform: scale(1.05);
+  }
+
+  .flap {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: #b185d9;
+    clip-path: polygon(0 0, 50% 50%, 100% 0);
+    transform-origin: top;
+    transition: transform 1s ease-in-out;
+    border-radius: 8px;
+  }
+
+  .message {
+    position: absolute;
+    top: 70%;
+    left: 50%;
+    transform: translate(-50%, 0) scale(0.9);
+    width: 200px;
+    height: 120px;
+    background: white;
+    border-radius: 10px;
+    text-align: center;
+    font-size: 1.1em;
+    padding: 20px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    transition: transform 1.2s ease-in-out, opacity 1s ease;
+    opacity: 0;
+  }
+
+  .open .flap {
+    transform: rotateX(180deg);
+  }
+
+  .open .message {
+    transform: translate(-50%, -150%) scale(1);
+    opacity: 1;
+  }
+
+  .confetti {
+    position: fixed;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    animation: fall 3s linear forwards;
+  }
+
+  @keyframes fall {
+    to {
+      transform: translateY(100vh) rotate(720deg);
+      opacity: 0;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="envelope" id="envelope">
+  <div class="flap"></div>
+  <div class="message">
+    <p>Good luck for tomorrow’s exam, Heart Yvon 🤍<br><br>Fighting! 💪</p>
+  </div>
+</div>
+
+<!-- 🎵 Your sound file -->
+<audio id="openSound" src="ssstik.io_1761051146699.mp3.m4a"></audio>
+
+<script>
+  const envelope = document.getElementById('envelope');
+  const sound = document.getElementById('openSound');
+
+  envelope.addEventListener('click', () => {
+    if (!envelope.classList.contains('open')) {
+      envelope.classList.add('open');
+      sound.play(); // play your audio
+      createConfetti(70);
+    }
+  });
+
+  function createConfetti(count) {
+    for (let i = 0; i < count; i++) {
+      const confetti = document.createElement("div");
+      confetti.classList.add("confetti");
+      confetti.style.background = `hsl(${Math.random() * 360}, 70%, 60%)`;
+      confetti.style.left = Math.random() * 100 + "vw";
+      confetti.style.animationDuration = Math.random() * 2 + 2 + "s";
+      document.body.appendChild(confetti);
+      setTimeout(() => confetti.remove(), 3000);
+    }
+  }
+</script>
+
+</body>
+</html>
